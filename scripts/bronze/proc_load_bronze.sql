@@ -24,6 +24,8 @@ Usage Example:
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 BEGIN
 	DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;
+	DECLARE @sql NVARCHAR(MAX);
+	DECLARE @dataset_path NVARCHAR(500) = 'C:\Omar\DataWarehouse Project\sql-data-warehouse-project\sql-data-warehouse-project\datasets'; -- set this to the datasets folder on your machine
 	BEGIN TRY
 		SET @batch_start_time = GETDATE();
 		PRINT '=========================================';
@@ -39,13 +41,9 @@ BEGIN
 		TRUNCATE TABLE bronze.crm_cust_info;
 
 		PRINT '>> Inserting Data Into: bronze.crm_cust_info';
-		BULK INSERT bronze.crm_cust_info
-		FROM 'C:\Omar\DataWarehouse Project\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_crm\cust_info.csv'
-		WITH (
-			FIRSTROW = 2,
-			FIELDTERMINATOR = ',',
-			TABLOCK
-		);
+		SET @sql = 'BULK INSERT bronze.crm_cust_info FROM ''' + @dataset_path + '\source_crm\cust_info.csv''
+			WITH (FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0A'', CODEPAGE = ''65001'', TABLOCK);';
+		EXEC (@sql);
 		SET @end_time = GETDATE();
 		PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + 'seconds';
 		PRINT '>> -------------';
@@ -55,13 +53,9 @@ BEGIN
 		TRUNCATE TABLE bronze.crm_prd_info;
 	
 		PRINT '>> Inserting Data Into: bronze.crm_prd_info';
-		BULK INSERT bronze.crm_prd_info
-		FROM 'C:\Omar\DataWarehouse Project\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_crm\prd_info.csv'
-		WITH (
-			FIRSTROW = 2,
-			FIELDTERMINATOR = ',',
-			TABLOCK
-		);
+		SET @sql = 'BULK INSERT bronze.crm_prd_info FROM ''' + @dataset_path + '\source_crm\prd_info.csv''
+			WITH (FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0A'', CODEPAGE = ''65001'', TABLOCK);';
+		EXEC (@sql);
 		SET @end_time = GETDATE();
 		PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + 'seconds';
 		PRINT '>> -------------';
@@ -72,13 +66,9 @@ BEGIN
 		TRUNCATE TABLE bronze.crm_sales_details;
 
 		PRINT '>> Inserting Data Into: bronze.crm_sales_details';
-		BULK INSERT bronze.crm_sales_details
-		FROM 'C:\Omar\DataWarehouse Project\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_crm\sales_details.csv'
-		WITH (
-			FIRSTROW = 2,
-			FIELDTERMINATOR = ',',
-			TABLOCK
-		);
+		SET @sql = 'BULK INSERT bronze.crm_sales_details FROM ''' + @dataset_path + '\source_crm\sales_details.csv''
+			WITH (FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0A'', CODEPAGE = ''65001'', TABLOCK);';
+		EXEC (@sql);
 		SET @end_time = GETDATE();
 		PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + 'seconds';
 		PRINT '>> -------------';
@@ -94,13 +84,9 @@ BEGIN
 		TRUNCATE TABLE bronze.erp_cust_az12;
 
 		PRINT '>> Inserting Data Into: bronze.erp_cust_az12';
-		BULK INSERT bronze.erp_cust_az12
-		FROM 'C:\Omar\DataWarehouse Project\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_erp\CUST_AZ12.csv'
-		WITH (
-			FIRSTROW = 2,
-			FIELDTERMINATOR = ',',
-			TABLOCK
-		);
+		SET @sql = 'BULK INSERT bronze.erp_cust_az12 FROM ''' + @dataset_path + '\source_erp\CUST_AZ12.csv''
+			WITH (FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0A'', CODEPAGE = ''65001'', TABLOCK);';
+		EXEC (@sql);
 		SET @end_time = GETDATE();
 		PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + 'seconds';
 		PRINT '>> -------------';
@@ -111,13 +97,9 @@ BEGIN
 		TRUNCATE TABLE bronze.erp_loc_a101;
 
 		PRINT '>> Inserting Data Into: bronze.erp_loc_a101';
-		BULK INSERT bronze.erp_loc_a101
-		FROM 'C:\Omar\DataWarehouse Project\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_erp\LOC_A101.csv'
-		WITH (
-			FIRSTROW = 2,
-			FIELDTERMINATOR = ',',
-			TABLOCK
-		);
+		SET @sql = 'BULK INSERT bronze.erp_loc_a101 FROM ''' + @dataset_path + '\source_erp\LOC_A101.csv''
+			WITH (FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0A'', CODEPAGE = ''65001'', TABLOCK);';
+		EXEC (@sql);
 		SET @end_time = GETDATE();
 		PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + 'seconds';
 		PRINT '>> -------------';
@@ -128,13 +110,9 @@ BEGIN
 		TRUNCATE TABLE bronze.erp_px_cat_g1v2;
 
 		PRINT '>> Inserting Data Into: bronze.erp_px_cat_g1v2';
-		BULK INSERT bronze.erp_px_cat_g1v2
-		FROM 'C:\Omar\DataWarehouse Project\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_erp\PX_CAT_G1V2.csv'
-		WITH (
-			FIRSTROW = 2,
-			FIELDTERMINATOR = ',',
-			TABLOCK
-		);
+		SET @sql = 'BULK INSERT bronze.erp_px_cat_g1v2 FROM ''' + @dataset_path + '\source_erp\PX_CAT_G1V2.csv''
+			WITH (FIRSTROW = 2, FIELDTERMINATOR = '','', ROWTERMINATOR = ''0x0A'', CODEPAGE = ''65001'', TABLOCK);';
+		EXEC (@sql);
 		SET @end_time = GETDATE();
 		PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + 'seconds';
 		PRINT '>> -------------';

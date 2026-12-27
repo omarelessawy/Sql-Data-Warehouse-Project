@@ -20,7 +20,7 @@ Requirements: SQL Server and SQL Server Management Studio.
 
 1. Run `scripts/init_database.sql`.
 2. Run `scripts/bronze/ddl_bronze.sql`.
-3. In `scripts/bronze/proc_load_bronze.sql`, change the CSV paths to the location of `datasets/` on your machine, then run the script.
+3. In `scripts/bronze/proc_load_bronze.sql`, set `@dataset_path` at the top of the procedure to the location of `datasets/` on your machine, then run the script.
 4. `EXEC bronze.load_bronze;`
 5. Run `scripts/silver/ddl_silver.sql`, then `scripts/silver/proc_load_silver.sql`.
 6. `EXEC silver.load_silver;`
