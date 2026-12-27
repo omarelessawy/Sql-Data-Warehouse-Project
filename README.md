@@ -6,13 +6,7 @@ Built while following the *Data With Baraa* SQL data warehouse course.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[CRM and ERP CSV files] --> B[Bronze: raw data]
-    B --> S[Silver: cleaned data]
-    S --> G[Gold: star schema views]
-    G --> Q[Analysis queries]
-```
+![Architecture](docs/architecture.png)
 
 | Layer | Object type | Load method | What happens |
 |---|---|---|---|
